@@ -1,3 +1,6 @@
+// Sentry must register its hooks before application imports load clients like ClickHouse.
+import './instrument';
+
 import { NestFactory } from '@nestjs/core';
 import { type NestExpressApplication } from '@nestjs/platform-express';
 
@@ -25,8 +28,6 @@ import { applyCredentialedCors } from 'src/engine/core-modules/user-session/util
 import { shouldCaptureException } from 'src/engine/utils/global-exception-handler.util';
 
 import { AppModule } from './app.module';
-import './instrument';
-
 import { settings } from './engine/constants/settings';
 import { drainHttpServer } from './utils/drain-http-server.util';
 import { enableValidationMetadataCache } from './utils/enable-validation-metadata-cache.util';

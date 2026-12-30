@@ -13,6 +13,7 @@ import {
 import { isNonEmptyString } from '@sniptt/guards';
 import * as Sentry from '@sentry/node';
 import { nodeProfilingIntegration } from '@sentry/profiling-node';
+import * as dotenv from 'dotenv';
 
 import { NodeEnvironment } from 'src/engine/core-modules/twenty-config/interfaces/node-environment.interface';
 
@@ -22,6 +23,11 @@ import { POD_NAME } from 'src/engine/core-modules/metrics/constants/pod-name.con
 import { MeterDriver } from 'src/engine/core-modules/metrics/types/meter-driver.type';
 import { MeterTemporality } from 'src/engine/core-modules/metrics/types/meter-temporality.type';
 import { parseArrayEnvVar } from 'src/utils/parse-array-env-var';
+
+// Load .env before reading instrumentation settings while preserving explicit env vars.
+dotenv.config({
+  path: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
+});
 
 const meterDrivers = parseArrayEnvVar(
   process.env.METER_DRIVER,
